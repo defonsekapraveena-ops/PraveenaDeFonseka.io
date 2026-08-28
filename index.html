@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Praveena | Portfolio</title>
+
+</head>
+<style>
+
+    /*HOME PAGE*/
+    
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body{
+        background-color: #f7f5ef;
+        color: navy;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header{
+        height: 80px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0 8%;
+        background-color: #efecef;
+    }
+
+    .logo{
+        font-size: 28px;
+        font-weight: bold;
+        color: navy;
+        letter-spacing: 2px;
+    }
+    nav{
+        display: flex;
+        align-items: center;
+        gap: 35px;
+        
+
+    }
+    nav a{
+        color: #111;
+        font-size: 14px;
+      
+
+        transition: 0.3s;
+            }
+    nav a:hover{
+        color: navy;
+    }
+
+   
+    h1{
+        font-size: 52px;
+            line-height: 1.1;
+            color: navy;
+            margin-bottom: 25px;
+    }
+    .aboutMe{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 50px 10%;
+        gap: 60px;
+    }
+    .aboutMe-text{
+        width: 55%;
+
+    }
+    .description{
+         font-size: 17px;
+            line-height: 1.7;
+
+            color: #444;
+
+            margin-bottom: 30px;
+    }
+
+    .about-button{
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: navy;
+        color: whitesmoke;
+        border-radius: 5px;
+    }
+    .about-button:hover{
+          background-color: #222b55;
+    }
+    
+    .aboutMe-image{
+        width: 40%;
+        height: 550px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .aboutMe-image::before{
+        content:"";
+
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        top:80px;
+        right:20px;
+        z-index: 0;
+
+    }
+
+    .aboutMe-image::after{
+        content: "";
+
+            position: absolute;
+
+            width: 75px;
+            height: 75px;
+
+            border: 2px solid navy;
+
+            border-radius: 50%;
+
+            top: 55px;
+            right: 0;
+            z-index: 1;
+    }
+
+    .aboutMe-image img{
+        width: 410px;
+            height: 520px;
+
+            object-fit: contain;
+
+            position: relative;
+            z-index: 1;
+
+    }
+
+    .floating-text {
+        position: absolute;
+        background-color: white;
+        border: 1px #ddd;
+        padding: 9px 15px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        box-shadow: 0 5px rgb(239, 219, 193);
+        z-index: 2;
+    }
+    .web{
+        top:200px;
+        left: -20px;
+    }
+    .design{
+        bottom: 130px;
+        right:5px;
+    }
+    .under{
+        bottom: 450px;
+        right:30px
+    }
+    
+    header{
+        padding: 0 5%;
+    }
+
+    /*---------------------------------------*/
+    /*ABOUT ME PAGE */
+
+    #about {
+        padding: 80px 10%;
+    }
+
+    .about-title {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .about-title h2{
+        font-size:40px;
+        color: navy;
+        margin-bottom: 10px;
+    }
+    .about-title p{
+        color: #b8860b;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: bold;
+    
+    }
+
+    .about-intro{
+        max-width: 850px;
+        margin: auto;
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    .about-intro p{
+        color: #555;
+        line-height: 1.8px;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+
+    .about-section-title{
+        font-size: 30px;
+        margin-bottom: 30px;
+        color: navy;
+    }
+
+    .education{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 25px;
+        margin-bottom: 60px;
+    }
+    .education-card{
+        background-color: rgb(255, 255, 255);
+        padding: 30px;
+        border-radius: 10px;
+        border-top: 4px solid #b8860b;
+        transition: 0.3s;
+    }
+    .education-card:hover {
+            transform: translateY(-7px);
+        }
+    .education-card .year{
+        color: #b8860b;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .education-card h3{
+        margin: 12px 0 8px;
+        font-size: 20px;
+        color: navy;
+    }
+    .education-card h4{
+        color: #555;
+        font-size: 15px;
+        margin: 14px;
+    }
+    .education-card p {
+        color: #666;
+        line-height: 1.5;
+        font-size: 14px;
+    }
+
+    .achievement{
+        background-color: navy;
+        color: white;
+        padding: 35px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 60px;
+        transition: 0.3s;
+    }
+    .achievement:hover{
+        transform: translateY(-7px);
+    }
+    .achievement h3{
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+    .achievement p {
+        color: #efecef;
+        line-height: 1.5;
+    }
+
+    /*---------------------------------------*/
+    /*CERTIFICATES */
+
+
+    #certificates {
+        padding: 80px 10%;
+        background-color: #f7f5ef;
+    }
+    .certificate-title{
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .certificate-title p{
+        color: #b8860b;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    .certificate-title h2{
+        font-size: 40px;
+        color: navy;
+    }
+    .certificate {
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 30px;
+    }
+    .certificate-card{
+        background-color: white;
+        border-radius: 10px;
+        border-top: 4px solid #b8860b;
+        transition: 0.3s;
+    }
+    .cerfificate-card:hover{
+        transform: translateY(-7px);
+    }
+
+    
+    .certificate-content{
+        padding: 25px;
+    }
+    .certificate-content .year{
+        color: #b8860b;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .certificate-content h3{
+        color: navy;
+        font-size: 19px;
+        margin: 10px 0 8px;
+    }
+    .certificate-content p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .certificate-button{
+        display: inline-block;
+        margin-top: 18px;
+        padding: 9px 18px;
+        background-color: navy;
+        color: white;
+        border-radius: 4px;
+        font-size: 13px;
+        transition: 0.3s;
+    }
+    .certificate-button:hover {
+    background-color: #222b55;
+    }
+
+
+
+    /*--------------------------------*/
+    /*MY WORK*/
+
+    #My-Works{
+        padding: 80px 10%;
+        
+    }
+    .My-Work-title{
+        text-align: center;
+        margin-bottom: 55px;
+    }
+    .My-Work-title P{
+        color: #b8860b;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .My-Work-title h2{
+        color: navy;
+        font-size: 40px;
+    }
+    .work-sub{
+        color: navy;
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+    .volunteer{
+        margin-top: 65px;
+    }
+
+    .project-content{
+        max-width: 950px;
+        margin: auto;
+    }
+    .project-card{
+        background-color: white;
+        border-left: 5px solid #b8860b;
+        border-radius:  10px;
+        padding: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+        transition: 0.3s;
+    }
+    .project-card:hover{
+        transform: translateY(-7px);
+    }
+    .project-content{
+        flex: 1;
+    }
+    .project-stetus{
+        display: inline-block;
+        color: #b8860b;
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+    .project-content p{
+        color: #444;
+        line-height: 1.6;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+    .project-role strong{
+        color: navy;
+    }
+
+
+    .volunteer-content{
+        max-width: 950px;
+        margin: auto;
+    }
+    .volunteer-card{
+        background-color: navy;
+        border-radius: 10px;
+        border-left: 5px solid #b8860b;
+        color: white;
+        padding: 35px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+        transition: 0.3s;
+    }
+    .volunteer-card:hover{
+        transform: translateY(-7px);
+    }
+    .volunteer-content{
+        flex: 1;
+    }
+    .volunteer-stetus{
+        display: inline-block;
+        color: #d6d65c;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+    .volunteer-content h3{
+        font-size: 25px;
+        margin-bottom: 8px;
+    }
+    .volunteer-content h4{
+        color: #d6d6d6;
+        font-size: 15px;
+        font-weight: normal;
+        margin-bottom: 15px;
+    }
+    .volunteer-content p{
+        color: #efecef;
+        line-height: 1.6;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+    .volunteer-role{
+        color: white;
+        font-size: 14px;
+    }
+    .volunteer-role strong{
+        color: #d6b65c;
+    }
+
+    /*------------------------------------*/
+    /* CONTACT MEE*/
+
+    #contact{
+        padding: 80px 10%;
+        background-color: #f7f5ef;
+    }
+    .contact-title{
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .contact-title p {
+        color: #b8860b;
+        letter-spacing: 3px;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        
+    }
+    .contact-title h2{
+        color: navy;
+        font-size: 40px;
+    }
+
+    .contact-content{
+        max-width: 950px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px
+    }
+    .contact-info{
+        background-color: navy;
+        color: white;
+        padding: 35px;
+        border-radius: 10px;
+    }
+    .contact-info h3{
+        font-size: 25px;
+        margin-bottom: 15px;
+    }
+    .contact-info p{
+        color: #efecef;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+    .contact-detail{
+        margin-bottom: 20px;
+    }
+    .contact-detail strong{
+        display: block;
+        color: #d6b65c;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+    .contact-detail span{
+        color: white;
+        font-size: 14px;
+    }
+    .linkedin-link{
+        color: white;
+        font-size: 14px;
+    }
+    .linkedin-link:hover{
+        color: #d6b65c;
+    }
+
+
+    .contact-form{
+        background-color: white;
+        padding: 35px;
+        border-radius: 10px;
+        border-top: 4px solid #b8860b;
+    }
+    .contact-form h3{
+        color: navy;
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+    .contact-form label{
+        display: block;
+        color: navy;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    .contact-form input, .contact-form textarea{
+        width: 100%;
+
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+     border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+
+    }
+    .contact-form textarea{
+    height: 120px;
+    resize: vertical;
+}
+
+    .contact-button{
+    padding: 12px 25px;
+    background-color: navy;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+     cursor: pointer;
+    transition: 0.3s;
+    }
+
+    .contact-button:hover{
+    background-color: #222b55;
+}
+
+/*---------------------------------*/
+/*FOOTER*/
+footer{
+    background-color: navy;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+</style>
+
+
+
+
+<body>
+    <header>
+
+
+        <div class="logo">PK</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#My-Works">My Work </a>
+            <a href="#contact">contact</a>
+
+        </nav>
+    </header>
+
+    <section id="home" class="aboutMe">
+
+        <div class="aboutMe-text">
+
+            <p class="intro">
+                Hello, my name is
+            </p>
+
+            <h1>
+                G. Praveena<br>
+                Kaushali De Fonseka
+            </h1>
+
+            <p class="description">
+                Passionate about software development, web development,
+                UI/UX design and creating creative digital solutions.
+            </p>
+            <br>
+
+            <a href="#about" class="about-button">
+                About Me
+            </a>
+
+        </div>
+        
+        
+
+        <div class="aboutMe-image">
+            <div class="floating-text web">
+                WEB DEVELOPMENT
+            </div>
+
+            <div class="floating-text design">
+                DESIGN
+            </div>
+
+            <div class="floating-text under">
+                UNDERGRADUATE
+            </div>
+
+            <img src="images/meframe.png" alt="Praveena">
+        </div>
+                
+    </section>
+
+    <section id="about">
+
+        <div class="about-title">
+            <p>GET TO KNOW ME</p>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-intro">
+            <p>I'm <b>G. Praveena Kaushali De Fonseka</b>,
+            a Software Engineering undegraduate with a passion for continuous learning.
+            </p><br><br>
+            <p>I enjoy working as part of a team, sharing ideas, learning from others,
+                and contributing to collaborative projects. 
+            </p>
+        </div>
+
+        <h2 class="about-section-title">
+            Education
+        </h2>
+            <div class="education">
+                <div class="education-card">
+                    <span class="year">
+                        2026 - Present
+                    </span>
+
+                    <h3>
+                        BSc (Hons) in Software Engineering
+                    </h3>
+
+                    <h4>
+                        General Sir John Kotelawala Defence University
+                    </h4>
+                    <p>
+                        Currently developing knowledge and practical skills
+                    in software engineering, programming, web development,
+                    databases and object-oriented programming.
+                    </p>
+                </div>
+
+                <div class="education-card">
+                    <span class="year">
+                        2025 - Present
+                    </span>
+
+                    <h3>
+                        Bachelor of Information Technology
+                    </h3>
+
+                    <h4>
+                        University of Moratuwa
+                    </h4>
+                    <p>
+                        Developing knowledge in information technology,
+                    computing and software development.
+                    </p>
+
+                </div>
+
+                <div class="education-card">
+                    <span class="year">
+                        G.C.E. Advanced Level - 2023
+                    </span>
+
+                    <h3>
+                        Science Stream
+                    </h3>
+                    <h4>
+                        St.Paul's Girls' School Milagirya
+                    </h4>
+                    <p>
+                        Studied the Mathematics stream with a focus on
+                    Combined Maths, Chemistry, and Physics.
+                    </p>
+                </div>
+
+
+            </div>
+
+        <h2 class="about-section-title">
+            Achievemnet
+        </h2>
+        <div class="achievement">
+            <div>
+                <h3>President's Guide Award - 2022</h3>
+
+                <p>
+                    Achieved the President's Guide recognition,
+                    demonstrating leadership, responsibility,
+                    discipline, teamwork and commitment.
+                </p>
+            </div>
+        </div>
+        
+    </section>
+
+    
+
+
+
+    <section id="certificates">
+        <div class="certificate-title">
+            <p>MY LEARNING JOURNEY</p>
+            <h2>Certificates</h2>
+        </div>
+
+        <div class="certificate">
+
+                <div class="certificate-card">
+
+                
+                <div class="certificate-content">
+                    <span class="year">2026</span>
+                    <h3>HTML</h3>
+                    <h4>Simple Learn</h4>
+                    <p>
+                        Certificate related to web development,
+                    covering fundamental concepts HTML.
+                    </p>
+
+                    <a href="images/html course.pdf"
+                    class="certificate-button">
+                View Certificate</a>
+                </div>
+        </div>
+
+        <div class="certificate-card">
+
+                
+
+            <div class="certificate-content">
+                <span class="year">2026</span>
+                <h3>Warna - Art Competitiom</h3>
+                <h4>Kotelawala Defence University</h4>
+                <p>
+                    Participated in the Warna Art Competition organized by the Art circle of Faculty of Engineering, 
+                    showcasing creativity and artistic skills through artwork.
+
+                </p>
+
+                <a href="images/warna.pdf"
+                class="certificate-button">
+            View Certificate</a>
+            </div>
+        </div>
+
+
+        <div class="certificate-card">
+
+                
+                <div class="certificate-content">
+                    <span class="year">2026</span>
+                    <h3>Leadership</h3>
+                    <h4>Kotelawala Defence University</h4>
+                    <p>
+                        Developed leadership skills through teamwork, communication, responsibility, and active participation in university activities.
+
+                    </p>
+
+                    <a href="images/lead.pdf"
+                    class="certificate-button">
+                View Certificate</a>
+                </div>
+        </div>
+        <div class="certificate-card">
+
+                
+
+            <div class="certificate-content">
+                <span class="year">2021</span>
+                <h3>Graphic Design</h3>
+                <h4>Wijeya Graphics</h4>
+                <p>
+                    Completed a graphic design course, developing
+                    creative skills in visual communication, design
+                    principles and digital design.
+                </p>
+
+                <a href="images/wgraphics.pdf"
+                class="certificate-button">
+            View Certificate</a>
+            </div>
+        </div>
+        </div>
+
+
+
+    </section>
+    
+
+    <section id="My-Works">
+        <div class="My-Work-title">
+            <p>WHAT I'M WORKING ON</p>
+        <h2>Work</h2>
+        </div>
+
+        <h3 class="work-sub">
+            Projects
+        </h3>
+        <div class="project-card">
+            <div class="project-content">
+                <span class="project-stetus">
+                    &bull; ONGOING PROJECT
+                </span>
+
+                <h3>
+                    RFID-Based Smart Door Lock
+                </h3>
+                <p>
+                    An IoT-based smart door security system
+                        designed to provide secure access using
+                        RFID authentication and PIN verification.
+                        The system integrates ESP32, RFID reader,
+                        keypad, LCD, solenoid lock, sensors and
+                        ESP32-CAM for security monitoring.
+                </p>
+
+                <div class="project-role">
+                    <b>Focus</b>
+                    Hardware & Software Development
+                </div>
+                
+            </div>
+        </div>
+
+        <h3 class="work-sub volunteer">
+            Volunteering & Events
+        </h3>
+        <div class="volunteer-card">
+            <div class="volunteer-content">
+                <span class="volunteer-stetus">
+                    &bull; ongoing Volunteering
+                </span>
+
+                <h3>
+                    IEEE WIE
+                </h3>
+                <h4>CYPHER 4.0</h4>
+
+                <P>
+                    Contributing as a volunteer in IEEE WIE
+                        Cypher, supporting the planning and execution
+                        of the event and contributing to its creative
+                        and visual requirements.
+                </P>
+
+                <div class="volunteer-role">
+                    <b>Role:</b>
+                    Design Lead
+                </div>
+            </div>
+        
+        
+
+        </div>
+
+
+        
+    </section>
+
+    <section id="contact">
+        <div class="contact-title">
+            <p>LET'S CONNECT</p>
+            <h2>Contact Me</h2>
+        </div>
+
+        <div class="contact-content">
+
+            <div class="contact-info">
+                <h3>
+                    Let's Talk
+                </h3>
+                <p>
+                    I'm always interested in connecting with new people,
+                discussing ideas, and exploring opportunities in
+                software development, web development and design.
+                </p>
+
+            <div class="contact-detail">
+                <strong>Email</strong>
+                <span>
+                    defonsekapraveena@gmail.com
+                </span>
+            </div>
+
+            <div class="contact-detail">
+                <strong>Location</strong>
+                <span>
+                    Panadura, Sri Lanka
+                </span>
+            </div>
+
+            <div class="contact-detail">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/praveena-de-fonseka-723a543a9?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                class="linkedin-link" target="blank">
+            Visit my LinkedIn Profile</a>
+            </div>
+
+            </div>
+        
+
+
+        <div class="contact-form">
+            <h3>Send Me a Message</h3>
+
+            <form id="contactForm">
+                
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Your Email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" required>
+
+                </textarea>
+
+                <button type="submit" class="contact-button">Send Message</button>
+            </form>
+        </div>
+        </div>
+        
+    
+
+
+    </section>
+
+    <footer>
+        <p> &copy; 2026 <span>Praveena De Fonseka</span>. All Rights Reserved</p>
+    </footer>
+
+    <script>
+
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        alert("Thank you! Your message has been sent.");
+
+        contactForm.reset();
+
+    });
+
+</script>
+
+</body>
+</html>
