@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Praveena | Portfolio</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praveena | Portfolio</title>
+
 </head>
 <style>
 
@@ -19,6 +21,7 @@
         background-color: #f7f5ef;
         color: navy;
         font-family: Arial, Helvetica, sans-serif;
+        overflow-x: hidden;
     }
 
     header{
@@ -30,6 +33,9 @@
 
         padding: 0 8%;
         background-color: #efecef;
+        position: sticky;
+        top: 0;
+        z-index: 100;
     }
 
     .logo{
@@ -56,6 +62,23 @@
         color: navy;
     }
 
+    .menu-toggle{
+        display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+
+    }
+    .menu-toggle span{
+        width: 26px;
+            height: 3px;
+            background-color: navy;
+            border-radius: 2px;
+            transition: 0.3s;
+    }
+
    
     h1{
         font-size: 52px;
@@ -70,9 +93,11 @@
 
         padding: 50px 10%;
         gap: 60px;
+        min-height: calc(100vh - 80px);
     }
     .aboutMe-text{
         width: 55%;
+        flex: 1;
 
     }
     .description{
@@ -90,9 +115,11 @@
         background-color: navy;
         color: whitesmoke;
         border-radius: 5px;
+        transition: 03.s;
     }
     .about-button:hover{
           background-color: #222b55;
+          transform: translateY(-2px);
     }
     
     .aboutMe-image{
@@ -103,44 +130,18 @@
         justify-content: center;
         align-items: center;
     }
-    .aboutMe-image::before{
-        content:"";
-
-        position: absolute;
-        width: 400px;
-        height: 400px;
-        border-radius: 50%;
-        top:80px;
-        right:20px;
-        z-index: 0;
-
-    }
-
-    .aboutMe-image::after{
-        content: "";
-
-            position: absolute;
-
-            width: 75px;
-            height: 75px;
-
-            border: 2px solid navy;
-
-            border-radius: 50%;
-
-            top: 55px;
-            right: 0;
-            z-index: 1;
-    }
+    
+    
 
     .aboutMe-image img{
-        width: 410px;
-            height: 520px;
+        .aboutMe-image img 
+    width:  380px;
+    max-width: 100%;
+    height: 520px;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
 
-            object-fit: contain;
-
-            position: relative;
-            z-index: 1;
 
     }
 
@@ -196,8 +197,8 @@
     }
 
     .about-intro{
-        max-width: 850px;
-        margin: auto;
+        max-width: 800px;
+        margin: 0 auto 50px auto;
         text-align: center;
         margin-bottom: 60px;
     }
@@ -538,6 +539,7 @@
     .linkedin-link{
         color: white;
         font-size: 14px;
+        text-decoration: underline;
     }
     .linkedin-link:hover{
         color: #d6b65c;
@@ -604,7 +606,121 @@ footer{
     font-size: 13px;
 }
 
-   
+@media (max-width: 992px) {
+            .aboutMe {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 40px;
+            }
+
+            .aboutMe-text {
+                width: 100%;
+            }
+
+            .education {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: #efecef;
+                flex-direction: column;
+                padding: 25px 0;
+                gap: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+                display: none;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .section-header h2 {
+                font-size: 30px;
+            }
+
+            .aboutMe-image {
+                width: 100%;
+                height: 360px;
+            }
+
+            .aboutMe-image img {
+                width: 350px;
+        height: 450px;
+            }
+
+            .floating-text {
+                font-size: 10px;
+                padding: 6px 10px;
+            }
+
+            .web {
+                left: 5px;
+                top: 60%;
+            }
+
+            .under {
+                left: 10px;
+                top: 10px;
+            }
+
+            .design {
+                right: 10px;
+                bottom: 20px;
+            }
+
+            .about-intro {
+        padding: 0 5px;
+        margin-bottom: 40px;
+    }
+
+    .about-intro p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 12px;
+    }
+
+            .education, 
+            .certificate {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form, 
+            .contact-info, 
+            .project-card, 
+            .volunteer-card {
+                padding: 25px 20px;
+            }
+        }
+
+
+
 </style>
 
 
