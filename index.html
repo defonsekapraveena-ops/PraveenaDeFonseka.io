@@ -1140,7 +1140,7 @@ body.dark-mode footer {
                 UNDERGRADUATE
             </div>
 
-            <img src="meframe.png" alt="Praveena">
+            <img id="profileImage" src="meframe.png" alt="Praveena">
         </div>
                 
     </section>
@@ -1505,15 +1505,22 @@ body.dark-mode footer {
 
 <script>
     const themeToggle = document.getElementById('themeToggle');
+    const profileImage = document.getElementById('profileImage');
 
     themeToggle.addEventListener('click', () => {
 
         document.body.classList.toggle('dark-mode');
 
         if (document.body.classList.contains('dark-mode')) {
+
             themeToggle.textContent = '☀️';
+            profileImage.src = 'meframedark.png';
+
         } else {
+
             themeToggle.textContent = '🌙';
+            profileImage.src = 'meframe.png';
+
         }
 
     });
