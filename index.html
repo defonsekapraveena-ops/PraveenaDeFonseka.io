@@ -270,6 +270,8 @@
         font-size: 14px;
     }
 
+
+
     .achievement{
         background-color: navy;
         color: white;
@@ -292,6 +294,228 @@
         color: #efecef;
         line-height: 1.5;
     }
+
+    /* Achievement Popup */
+
+.achievement-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.achievement-popup.active {
+    display: flex;
+}
+
+
+/* Popup Box */
+
+.popup-content {
+    position: relative;
+
+    background-color: white;
+
+    width: 90%;
+    max-width: 900px;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    animation: popupOpen 0.3s ease;
+}
+
+.popup-content h3 {
+    color: navy;
+
+    font-size: 24px;
+
+    margin-bottom: 8px;
+}
+
+.popup-subtitle {
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ----------------------------- */
+/* HORIZONTAL PHOTO TAPE */
+/* ----------------------------- */
+
+.photo-tape {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding: 10px 5px 20px;
+
+    scroll-behavior: smooth;
+
+    scroll-snap-type: x mandatory;
+
+}
+
+
+/* Individual pictures */
+
+.photo-card {
+
+    flex: 0 0 260px;
+
+    height: 330px;
+
+    background-color: #f7f5ef;
+
+    border: 3px solid #b8860b;
+
+    border-radius: 8px;
+
+    padding: 6px;
+
+    scroll-snap-align: center;
+
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+/* Images */
+
+.photo-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+
+}
+
+
+/* Scrollbar */
+
+.photo-tape::-webkit-scrollbar {
+
+    height: 8px;
+
+}
+
+.photo-tape::-webkit-scrollbar-track {
+
+    background: #eeeeee;
+
+    border-radius: 10px;
+
+}
+
+.photo-tape::-webkit-scrollbar-thumb {
+
+    background: #b8860b;
+
+    border-radius: 10px;
+
+}
+
+
+/* Description */
+
+.popup-description {
+
+    color: #555;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+    margin-top: 20px;
+
+}
+
+
+/* Close button */
+
+.close-popup {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 15px;
+
+    background: none;
+
+    border: none;
+
+    font-size: 30px;
+
+    color: #333;
+
+    cursor: pointer;
+
+}
+
+.close-popup:hover {
+
+    color: #b8860b;
+
+}
+
+
+/* Popup animation */
+
+@keyframes popupOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.85);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+    
 
     /*---------------------------------------*/
     /*CERTIFICATES */
@@ -690,6 +914,52 @@ body.dark-mode .education-card h3 {
 body.dark-mode .education-card h4,
 body.dark-mode .education-card p {
     color: #cccccc;
+}
+
+/* -------------------------------- */
+/* ACHIEVEMENT POPUP - DARK MODE */
+/* -------------------------------- */
+
+body.dark-mode .achievement-popup {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+body.dark-mode .popup-content {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+body.dark-mode .popup-content h3 {
+    color: #d6b65c;
+}
+
+body.dark-mode .popup-subtitle {
+    color: #bbbbbb;
+}
+
+body.dark-mode .photo-card {
+    background-color: #292929;
+    border-color: #d6b65c;
+}
+
+body.dark-mode .popup-description {
+    color: #cccccc;
+}
+
+body.dark-mode .close-popup {
+    color: white;
+}
+
+body.dark-mode .close-popup:hover {
+    color: #d6b65c;
+}
+
+body.dark-mode .photo-tape::-webkit-scrollbar-track {
+    background-color: #292929;
+}
+
+body.dark-mode .photo-tape::-webkit-scrollbar-thumb {
+    background-color: #d6b65c;
 }
 
 /* Certificates */
@@ -1223,20 +1493,73 @@ body.dark-mode footer {
 
             </div>
 
-        <h2 class="about-section-title">
-            Achievemnet
-        </h2>
-        <div class="achievement">
-            <div>
-                <h3>President's Guide Award - 2022</h3>
+            <h2 class="about-section-title">
+    Achievement
+</h2>
 
-                <p>
-                    Achieved the President's Guide recognition,
-                    demonstrating leadership, responsibility,
-                    discipline, teamwork and commitment.
-                </p>
+<div class="achievement" id="achievementBar">
+
+    <div>
+        <h3>President's Guide Award - 2022</h3>
+
+        <p>
+            A special achievement that reflects leadership,
+            responsibility, discipline, teamwork and commitment.
+            <br><br>
+            <strong>Click to view memories →</strong>
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Achievement Popup -->
+<div class="achievement-popup" id="achievementPopup">
+
+    <div class="popup-content">
+
+        <button class="close-popup" id="closePopup">&times;</button>
+
+        <h3>President's Guide Award - 2022</h3>
+
+        <p class="popup-subtitle">
+            Memories and moments from my achievement
+        </p>
+
+        <div class="photo-tape">
+
+            <div class="photo-card">
+                <img src="guide1.jpeg" alt="President's Guide">
             </div>
+
+            <div class="photo-card">
+                <img src="guide2.jpg" alt="President's Guide">
+            </div>
+
+            <div class="photo-card">
+                <img src="guide3.jpg" alt="President's Guide">
+            </div>
+
+            <div class="photo-card">
+                <img src="guide4.jpg" alt="President's Guide">
+            </div>
+
+            
+
         </div>
+
+        <p class="popup-description">
+            President's Guide recognition received in 2022,
+            demonstrating leadership, responsibility,
+            discipline, teamwork and commitment.
+        </p>
+
+    </div>
+
+</div>
+        
+
+        
         
     </section>
 
@@ -1524,6 +1847,53 @@ body.dark-mode footer {
         }
 
     });
+</script>
+<script>
+
+const achievementBar = document.getElementById("achievementBar");
+const achievementPopup = document.getElementById("achievementPopup");
+const closePopup = document.getElementById("closePopup");
+
+
+/* Open Achievement Popup */
+
+achievementBar.addEventListener("click", function() {
+    achievementPopup.classList.add("active");
+    document.body.style.overflow = "hidden";
+});
+
+
+/* Close Popup */
+
+closePopup.addEventListener("click", function() {
+    achievementPopup.classList.remove("active");
+    document.body.style.overflow = "";
+});
+
+
+/* Close when clicking outside popup */
+
+achievementPopup.addEventListener("click", function(event) {
+
+    if (event.target === achievementPopup) {
+        achievementPopup.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+});
+
+
+/* Close popup using ESC key */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        achievementPopup.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+});
+
 </script>
 
 </body>
