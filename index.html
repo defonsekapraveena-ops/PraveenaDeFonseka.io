@@ -515,7 +515,209 @@
     }
 
 }
-    
+    /* -------------------------------- */
+/* VOLUNTEER POPUP */
+/* -------------------------------- */
+
+.volunteer-popup {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.volunteer-popup.active {
+    display: flex;
+}
+
+
+/* Popup Box */
+
+.volunteer-popup-content {
+    position: relative;
+
+    background-color: white;
+
+    width: 90%;
+    max-width: 900px;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    animation: popupOpen 0.3s ease;
+}
+
+
+/* Title */
+
+.volunteer-popup-content h3 {
+    color: navy;
+
+    font-size: 24px;
+
+    margin-bottom: 8px;
+}
+
+
+.volunteer-popup-subtitle {
+    color: #777;
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+
+/* PHOTO TAPE */
+
+.volunteer-photo-tape {
+
+    display: flex;
+
+    gap: 20px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding: 10px 5px 20px;
+
+    scroll-behavior: smooth;
+
+    scroll-snap-type: x mandatory;
+
+}
+
+
+/* Photo Cards */
+
+.volunteer-photo-card {
+
+    flex: 0 0 260px;
+
+    height: 330px;
+
+    background-color: #f7f5ef;
+
+    border: 3px solid #b8860b;
+
+    border-radius: 8px;
+
+    padding: 6px;
+
+    scroll-snap-align: center;
+
+    transition: 0.3s;
+}
+
+
+.volunteer-photo-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+/* Images */
+
+.volunteer-photo-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+
+}
+
+
+/* Description */
+
+.volunteer-popup-description {
+
+    color: #555;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+    margin-top: 20px;
+
+}
+
+
+/* Close Button */
+
+.close-volunteer-popup {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 15px;
+
+    background: none;
+
+    border: none;
+
+    font-size: 30px;
+
+    color: #333;
+
+    cursor: pointer;
+
+}
+
+
+.close-volunteer-popup:hover {
+
+    color: #b8860b;
+
+}
+
+
+/* Scrollbar */
+
+.volunteer-photo-tape::-webkit-scrollbar {
+
+    height: 8px;
+
+}
+
+.volunteer-photo-tape::-webkit-scrollbar-track {
+
+    background: #eeeeee;
+
+    border-radius: 10px;
+
+}
+
+.volunteer-photo-tape::-webkit-scrollbar-thumb {
+
+    background: #b8860b;
+
+    border-radius: 10px;
+
+}
 
     /*---------------------------------------*/
     /*CERTIFICATES */
@@ -1687,10 +1889,10 @@ body.dark-mode footer {
         <h3 class="work-sub volunteer">
             Volunteering & Events
         </h3>
-        <div class="volunteer-card">
+        <div class="volunteer-card" id="volunteerBar">
             <div class="volunteer-content">
                 <span class="volunteer-stetus">
-                    &bull; ongoing Volunteering
+                    &bull; Volunteering
                 </span>
 
                 <h3>
@@ -1698,22 +1900,178 @@ body.dark-mode footer {
                 </h3>
                 <h4>CYPHER 4.0</h4>
 
-                <P>
-                    Contributing as a volunteer in IEEE WIE
-                        Cypher, supporting the planning and execution
-                        of the event and contributing to its creative
-                        and visual requirements.
-                </P>
+                <p>
+    Contributing as a volunteer in IEEE WIE
+    Cypher, supporting the planning and execution
+    of the event and contributing to its creative
+    and visual requirements.
+
+    <br><br>
+
+    
+</p>
 
                 <div class="volunteer-role">
                     <b>Role:</b>
                     Design Lead
-                </div>
+                </div><BR>
+                <strong>Click to view memories →</strong>
             </div>
         
         
 
         </div>
+
+        <!-- Volunteer Popup -->
+
+<div class="volunteer-popup" id="volunteerPopup">
+
+    <div class="volunteer-popup-content">
+
+        <button class="close-volunteer-popup" id="closeVolunteerPopup">
+            &times;
+        </button>
+
+        <h3>IEEE WIE CYPHER 4.0</h3>
+
+        <p class="volunteer-popup-subtitle">
+            Memories from my volunteering experience as Design Lead
+        </p>
+
+
+        <div class="volunteer-photo-tape">
+
+            <div class="volunteer-photo-card">
+                <img src="OC.jpeg" alt="IEEE WIE CYPHER 4.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="Designteam.jpeg" alt="IEEE WIE CYPHER 4.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="hall.jpeg" alt="IEEE WIE CYPHER 4.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="TEAM.jpeg" alt="IEEE WIE CYPHER 4.0">
+            </div>
+
+        </div>
+
+
+        <p class="volunteer-popup-description">
+
+            A memorable experience volunteering as the Design Lead
+            for IEEE WIE CYPHER 4.0, contributing to the creative
+            and visual aspects of the event while working with an
+            amazing team.
+
+        </p>
+
+    </div>
+
+</div>
+<br>
+<!-- TensorForge Card -->
+<div class="volunteer-card" id="tensorForgeBar">
+
+    <div class="volunteer-content">
+
+        <span class="volunteer-stetus">
+            &bull; Volunteering
+        </span>
+
+        <h3>IEEE Computer Society</h3>
+        <h4>TensorForge 2.0</h4>
+
+        <p>
+            Serving as the Co-Design Team Lead for TensorForge 2.0,
+            leading the design team and overseeing the creation
+            of creative and visual materials to ensure a cohesive
+            and engaging event experience.
+        </p>
+
+        <div class="volunteer-role">
+            <b>Role:</b>
+            Co-Design Team Lead
+        </div>
+
+        <br>
+        <strong>Click to view memories →</strong>
+
+    </div>
+
+</div>
+
+
+<!-- TensorForge Popup -->
+<div class="volunteer-popup" id="tensorForgePopup">
+
+    <div class="volunteer-popup-content">
+
+        <button class="close-volunteer-popup"
+                id="closeTensorForgePopup">
+            &times;
+        </button>
+
+        <h3>IEEE CS TensorForge 2.0</h3>
+
+        <p class="volunteer-popup-subtitle">
+            Memories from my volunteering experience as Design Team Lead
+        </p>
+
+        <div class="volunteer-photo-tape">
+
+            <div class="volunteer-photo-card">
+                <img src="tenso5.png" alt="TensorForge 2.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="tenso3.jpeg" alt="TensorForge 2.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="tenso4.jpeg" alt="TensorForge 2.0">
+            </div>
+
+            <div class="volunteer-photo-card">
+                <img src="tenso1.jpeg" alt="TensorForge 2.0">
+            </div>
+
+        </div>
+
+        <p class="volunteer-popup-description">
+            A memorable experience serving as the Design Team Lead
+            for IEEE Computer Society TensorForge 2.0, coordinating
+            the design team and contributing to the visual identity
+            of the event.
+        </p>
+
+    </div>
+    
+
+</div>
+
+
+
+<div style="margin-top: 35px; padding: 25px 30px; background: #b8810a; border: 1px solid #ebebdf; border-radius: 12px; text-align: center;">
+
+    <h3 style="margin: 0 0 10px; color: #2d3436; font-size: 20px;">
+        Explore My Design Work
+    </h3>
+
+    <p style="margin: 0 0 20px; color: #ffffff; font-size: 14px; line-height: 1.6;">
+        Take a look at some of my creative designs and visual contributions to university events and projects.
+    </p>
+
+    <a href="https://drive.google.com/drive/folders/1oOXABbjQYxM5MvXxlwGJFJNW2MTEQcP5?usp=sharing" target="_blank" rel="noopener noreferrer"
+       style="display: inline-block; padding: 12px 25px; background: #053d67; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: 600;">
+        View My Design Portfolio →
+    </a>
+
+</div>
+
 
 
         
@@ -1892,6 +2250,94 @@ document.addEventListener("keydown", function(event) {
         document.body.style.overflow = "";
     }
 
+});
+
+</script>
+
+<script>
+
+const volunteerBar = document.getElementById("volunteerBar");
+const volunteerPopup = document.getElementById("volunteerPopup");
+const closeVolunteerPopup = document.getElementById("closeVolunteerPopup");
+
+
+/* Open Volunteer Popup */
+
+volunteerBar.addEventListener("click", function() {
+
+    volunteerPopup.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+});
+
+
+/* Close Volunteer Popup */
+
+closeVolunteerPopup.addEventListener("click", function() {
+
+    volunteerPopup.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+});
+
+
+/* Close when clicking outside */
+
+volunteerPopup.addEventListener("click", function(event) {
+
+    if (event.target === volunteerPopup) {
+
+        volunteerPopup.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+
+/* Close with ESC key */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        volunteerPopup.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+});
+
+const tensorForgeBar = document.getElementById("tensorForgeBar");
+const tensorForgePopup = document.getElementById("tensorForgePopup");
+const closeTensorForgePopup = document.getElementById("closeTensorForgePopup");
+
+tensorForgeBar.addEventListener("click", function() {
+    tensorForgePopup.classList.add("active");
+    document.body.style.overflow = "hidden";
+});
+
+closeTensorForgePopup.addEventListener("click", function() {
+    tensorForgePopup.classList.remove("active");
+    document.body.style.overflow = "";
+});
+
+tensorForgePopup.addEventListener("click", function(event) {
+    if (event.target === tensorForgePopup) {
+        tensorForgePopup.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        tensorForgePopup.classList.remove("active");
+        document.body.style.overflow = "";
+    }
 });
 
 </script>
